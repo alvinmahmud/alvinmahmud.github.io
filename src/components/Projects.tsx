@@ -1,7 +1,6 @@
 import { ArrowUpRight, GitFork, RefreshCw, Star } from "lucide-react";
 import { featuredRepos, profile, projectDemoUrls } from "../data";
 import { useGitHubRepositories } from "../hooks/useGitHubRepositories";
-import type { Repository } from "../types";
 
 type RepositoryQuery = ReturnType<typeof useGitHubRepositories>;
 
@@ -23,19 +22,13 @@ function LanguageBadge({ language }: { language: string | null }) {
 
 export function Projects({ query }: ProjectsProps) {
   const repositories = query.data ?? [];
-  const featuredNames = new Set(
-    featuredRepos.map((name) => name.toLocaleLowerCase()),
+  const featuredIds = new Set(featuredRepos.map((repository) => repository.id));
+  const featured = featuredRepos.map(
+    (pinned) =>
+      repositories.find((repository) => repository.id === pinned.id) ?? pinned,
   );
-  const featured = featuredRepos
-    .map((name) =>
-      repositories.find(
-        (repository) =>
-          repository.name.toLocaleLowerCase() === name.toLocaleLowerCase(),
-      ),
-    )
-    .filter((repository): repository is Repository => Boolean(repository));
   const remaining = repositories.filter(
-    (repository) => !featuredNames.has(repository.name.toLocaleLowerCase()),
+    (repository) => !featuredIds.has(repository.id),
   );
 
   return (
@@ -55,10 +48,10 @@ export function Projects({ query }: ProjectsProps) {
 
       {query.isPending && (
         <div className="featured-grid" aria-label="Loading repositories">
-          {featuredRepos.map((name) => (
+          {featuredRepos.map((repository) => (
             <div
               className="featured-card skeleton"
-              key={name}
+              key={repository.id}
               aria-hidden="true"
             >
               <span />

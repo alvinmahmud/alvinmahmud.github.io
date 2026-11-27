@@ -1,3 +1,6 @@
+import pinnedRepositories from "./pinned-repositories.json";
+import type { Repository } from "./types";
+
 export const profile = {
   name: "Alvin Mahmud",
   role: "Software Engineer",
@@ -28,13 +31,8 @@ export const stack = [
 
 export const metrics = [{ label: "Years Experience", value: "4+" }] as const;
 
-// Identifiers only: displayed names and languages always come from GitHub.
-export const featuredRepos = [
-  "LoGGy",
-  "ReactDex",
-  "Jobbo",
-  "neetcode-submissions",
-] as const;
+// Refreshed from GitHub's pinned items during deployment, in profile order.
+export const featuredRepos: Repository[] = pinnedRepositories;
 
 export const projectDemoUrls: Record<string, string> = {
   ReactDex: "/ReactDex/",

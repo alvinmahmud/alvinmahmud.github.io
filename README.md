@@ -11,6 +11,20 @@ npm install
 npm run dev
 ```
 
+## Featured projects
+
+Featured projects follow the public repositories pinned on the `alvinmahmud` GitHub profile, in pin order. During deployment, `scripts/sync-pinned-repositories.mjs` queries GitHub's GraphQL API using the temporary Actions `github.token` and updates `src/pinned-repositories.json` before building. The token is only used in that workflow step and is never bundled into the site.
+
+Local builds use the checked-in snapshot (initially matching the profile pins). Repository details still refresh through the existing public GitHub request; the snapshot also covers pins outside the account's own repository list. Private pins are excluded. API failures fail the sync before overwriting the snapshot rather than silently publishing an incorrect featured list.
+
+After changing your GitHub pins, rerun **Deploy portfolio to GitHub Pages** or push a portfolio change to publish the new selection. Pin changes are not pushed live to the browser automatically. Deployment-generated snapshots are not committed back to Git.
+
+Test the sync logic without credentials or network access:
+
+```bash
+node --test scripts/sync-pinned-repositories.test.mjs
+```
+
 ## ReactDex demo
 
 The Pages workflow checks out `alvinmahmud/ReactDex` at `main`, builds it with the `/ReactDex/` base path, and includes its output in `dist/ReactDex/`. The featured ReactDex card links to both the GitHub source and the live demo. ReactDex source stays in its own repository.
