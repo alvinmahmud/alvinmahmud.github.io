@@ -36,6 +36,7 @@ export const featuredRepos: Repository[] = pinnedRepositories;
 
 export const projectDemoUrls: Record<string, string> = {
   ReactDex: "/ReactDex/",
+  SuperMarioSurvivors: "/SuperMarioSurvivors/",
 };
 
 export const experience = [

@@ -44,6 +44,28 @@ Clone only once; on later runs, update the ignored `.reactdex-build` checkout wi
 
 ReactDex changes are included on the next portfolio deployment. After updating ReactDex, rerun the portfolio's **Deploy portfolio to GitHub Pages** workflow to publish the latest demo without changing the portfolio source.
 
+## SuperMarioSurvivors demo
+
+The same Pages workflow builds `alvinmahmud/SuperMarioSurvivors` from `main` and publishes it at `/SuperMarioSurvivors/`. The featured card uses the existing Live Demo link styling.
+
+The game's current source loads sprites and its logo from root-relative `/assets/` URLs. Before building, `scripts/prepare-supermario-demo.mjs` rewrites those URLs in the temporary checkout to `/SuperMarioSurvivors/assets/`, including interpolated enemy sprite paths. The original game repository is not modified. Vite's `--base` option handles the generated JavaScript and stylesheet URLs.
+
+To preview the game alongside the portfolio:
+
+```bash
+git clone --depth 1 https://github.com/alvinmahmud/SuperMarioSurvivors.git .supermario-build
+node scripts/prepare-supermario-demo.mjs
+npm ci --prefix .supermario-build
+npm run build
+npm run build --prefix .supermario-build -- --base=/SuperMarioSurvivors/
+cp -R .supermario-build/dist dist/SuperMarioSurvivors
+npm run preview
+```
+
+Clone only once and visit `/SuperMarioSurvivors/` on the preview server. The portfolio dev server does not serve the game. As with ReactDex, game updates are published on the next portfolio deployment; rerun the portfolio deployment workflow after pushing game changes. Each deployment uses a fresh checkout and applies the asset-path adjustment automatically.
+
+Run the deployment helper tests with `node --test scripts/*.test.mjs`.
+
 ## Contact form
 
 The Contact tab uses Formspree to forward messages to your inbox. Sending stays disabled until the endpoint is configured; visitors can still use the direct email and social links.

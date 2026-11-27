@@ -59,6 +59,28 @@ jobs:
       - name: Include ReactDex in site artifact
         run: cp -R .reactdex-build/dist dist/ReactDex
 
+      - name: Checkout SuperMarioSurvivors
+        uses: actions/checkout@v4
+        with:
+          repository: alvinmahmud/SuperMarioSurvivors
+          ref: main
+          path: .supermario-build
+          persist-credentials: false
+
+      - name: Prepare SuperMarioSurvivors asset paths
+        run: node scripts/prepare-supermario-demo.mjs
+
+      - name: Install SuperMarioSurvivors dependencies
+        working-directory: .supermario-build
+        run: npm ci
+
+      - name: Build SuperMarioSurvivors
+        working-directory: .supermario-build
+        run: npm run build -- --base=/SuperMarioSurvivors/
+
+      - name: Include SuperMarioSurvivors in site artifact
+        run: cp -R .supermario-build/dist dist/SuperMarioSurvivors
+
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
